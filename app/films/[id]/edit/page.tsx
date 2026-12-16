@@ -20,7 +20,7 @@ export default async function EditFilmPage({ params }: EditFilmPageProps) {
 
   return (
     <>
-      <h1 className="mb-6 text-2xl font-bold">Modifier l’film</h1>
+      <h1 className="mb-6 text-2xl font-bold">Modifier le film</h1>
       <FilmForm
         action={updateFilm.bind(null, film.id)}
         submitLabel="Enregistrer"

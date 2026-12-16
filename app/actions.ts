@@ -10,6 +10,7 @@ function readFilmForm(formData: FormData) {
   return {
     title: String(formData.get('title')),
     director: String(formData.get('director')),
+    year: Number(formData.get('year')),
     review: String(formData.get('review')),
   }
 }

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { connection } from 'next/server'
 import { deleteFilm } from '@/app/actions'
-import FilmDate from '@/components/FilmMeta'
+import FilmMeta from '@/components/FilmMeta'
 import { db } from '@/db'
 import { films } from '@/db/schema'
 
@@ -22,7 +22,11 @@ export default async function FilmPage({ params }: FilmPageProps) {
   return (
     <article>
       <h1 className="text-2xl font-bold">{film.title}</h1>
-      <FilmDate date={film.createdAt} />
+      <FilmMeta
+        director={film.director}
+        year={film.year}
+        createdAt={film.createdAt}
+      />
       <p className="mt-4 whitespace-pre-line">{film.review}</p>
       <div className="mt-6 flex gap-3">
         <Link

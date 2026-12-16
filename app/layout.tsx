@@ -3,8 +3,8 @@ import Link from 'next/link'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Filmotheque',
-  description: 'Application Next.js + Drizzle',
+  title: 'Ma Filmothèque',
+  description: 'Liste personnelle des films vus',
 }
 
 export default function RootLayout({
@@ -17,6 +17,9 @@ export default function RootLayout({
           <nav className="mx-auto flex max-w-3xl gap-4 p-4">
             <Link href="/" className="font-semibold">
               Accueil
+            </Link>
+            <Link href="/films/new" className="hover:underline">
+              Ajouter un film
             </Link>
           </nav>
         </header>
