@@ -4,8 +4,8 @@
   "version": "7",
   "dialect": "postgresql",
   "tables": {
-    "public.books": {
-      "name": "books",
+    "public.films": {
+      "name": "films",
       "schema": "",
       "columns": {
         "id": {

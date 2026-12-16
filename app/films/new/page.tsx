@@ -1,11 +1,11 @@
-import ItemForm from '@/components/FilmForm'
-import { createItem } from '@/app/actions'
+import FilmForm from '@/components/FilmForm'
+import { createFilm } from '@/app/actions'
 
-export default function NewItemPage() {
+export default function NewFilmPage() {
   return (
     <>
-      <h1 className="mb-6 text-2xl font-bold">Nouvel item</h1>
-      <ItemForm action={createItem} submitLabel="Ajouter" />
+      <h1 className="mb-6 text-2xl font-bold">Nouvel film</h1>
+      <FilmForm action={createFilm} submitLabel="Ajouter" />
     </>
   )
 }

@@ -1,32 +1,35 @@
 'use server'
+
 import { eq } from 'drizzle-orm'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { db } from '@/db'
 import { films } from '@/db/schema'
 
-export async function createItem(formData: FormData) {
-  const title = String(formData.get('title'))
-  const description = String(formData.get('description'))
+function readFilmForm(formData: FormData) {
+  return {
+    title: String(formData.get('title')),
+    author: String(formData.get('author')),
+    summary: String(formData.get('summary')),
+  }
+}
 
-  await db.insert(films).values({ title, description })
+export async function createFilm(formData: FormData) {
+  await db.insert(films).values(readFilmForm(formData))
 
   revalidatePath('/')
   redirect('/')
 }
 
-export async function updateItem(id: number, formData: FormData) {
-  const title = String(formData.get('title'))
-  const description = String(formData.get('description'))
-
-  await db.update(films).set({ title, description }).where(eq(films.id, id))
+export async function updateFilm(id: number, formData: FormData) {
+  await db.update(films).set(readFilmForm(formData)).where(eq(films.id, id))
 
   revalidatePath('/')
   revalidatePath(`/films/${id}`)
   redirect(`/films/${id}`)
 }
 
-export async function deleteItem(id: number) {
+export async function deleteFilm(id: number) {
   await db.delete(films).where(eq(films.id, id))
 
   revalidatePath('/')

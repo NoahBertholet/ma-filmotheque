@@ -6,4 +6,4 @@ CREATE TABLE "films" (
 	"created_at" timestamp DEFAULT now() NOT NULL
 );
 --> statement-breakpoint
-DROP TABLE "books" CASCADE;
+DROP TABLE "films" CASCADE;

@@ -1,8 +1,9 @@
 import { pgTable, serial, text, timestamp } from 'drizzle-orm/pg-core'
+
 export const films = pgTable('films', {
- id: serial('id').primaryKey(),
- title: text('title').notNull(),
- author: text('author').notNull(),
- summary: text('summary').notNull(),
- createdAt: timestamp('created_at').defaultNow().notNull(),
+  id: serial('id').primaryKey(),
+  title: text('title').notNull(),
+  author: text('author').notNull(),
+  summary: text('summary').notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
 })

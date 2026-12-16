@@ -2,36 +2,36 @@ import { eq } from 'drizzle-orm'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { connection } from 'next/server'
-import { deleteItem } from '@/app/actions'
-import FilmMeta from '@/components/FilmMeta'
+import { deleteFilm } from '@/app/actions'
+import FilmDate from '@/components/FilmMeta'
 import { db } from '@/db'
-import { items } from '@/db/schema'
+import { films } from '@/db/schema'
 
-type ItemPageProps = {
+type FilmPageProps = {
   params: Promise<{ id: string }>
 }
 
-export default async function ItemPage({ params }: ItemPageProps) {
+export default async function FilmPage({ params }: FilmPageProps) {
   await connection()
   const id = Number((await params).id)
   if (!Number.isInteger(id)) notFound()
 
-  const [item] = await db.select().from(items).where(eq(items.id, id))
-  if (!item) notFound()
+  const [film] = await db.select().from(films).where(eq(films.id, id))
+  if (!film) notFound()
 
   return (
     <article>
-      <h1 className="text-2xl font-bold">{item.title}</h1>
-      <ItemDate date={item.createdAt} />
-      <p className="mt-4 whitespace-pre-line">{item.description}</p>
+      <h1 className="text-2xl font-bold">{film.title}</h1>
+      <FilmDate date={film.createdAt} />
+      <p className="mt-4 whitespace-pre-line">{film.summary}</p>
       <div className="mt-6 flex gap-3">
         <Link
-          href={`/items/${item.id}/edit`}
+          href={`/films/${film.id}/edit`}
           className="rounded border border-slate-300 px-4 py-2 hover:bg-slate-100"
         >
           Modifier
         </Link>
-        <form action={deleteItem.bind(null, item.id)}>
+        <form action={deleteFilm.bind(null, film.id)}>
           <button
             type="submit"
             className="rounded bg-red-600 px-4 py-2 text-white hover:bg-red-500"

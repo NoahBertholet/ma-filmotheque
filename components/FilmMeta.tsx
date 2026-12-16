@@ -1,8 +1,8 @@
-type ItemDateProps = {
+type FilmDateProps = {
   date: Date
 }
 
-export default function ItemDate({ date }: ItemDateProps) {
+export default function FilmDate({ date }: FilmDateProps) {
   return (
     <p className="text-sm text-slate-500">
       Ajouté le{' '}
