@@ -1,5 +1,5 @@
 {
-  "id": "65926780-49e6-41f7-9524-ebc3ff27ea22",
+  "id": "ae12dc8b-ce72-4e63-9b5b-7b86a539f660",
   "prevId": "00000000-0000-0000-0000-000000000000",
   "version": "7",
   "dialect": "postgresql",
@@ -20,14 +20,20 @@
           "primaryKey": false,
           "notNull": true
         },
-        "author": {
-          "name": "author",
+        "director": {
+          "name": "director",
           "type": "text",
           "primaryKey": false,
           "notNull": true
         },
-        "summary": {
-          "name": "summary",
+        "year": {
+          "name": "year",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "review": {
+          "name": "review",
           "type": "text",
           "primaryKey": false,
           "notNull": true

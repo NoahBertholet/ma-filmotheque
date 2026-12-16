@@ -9,8 +9,8 @@ import { films } from '@/db/schema'
 function readFilmForm(formData: FormData) {
   return {
     title: String(formData.get('title')),
-    author: String(formData.get('author')),
-    summary: String(formData.get('summary')),
+    director: String(formData.get('director')),
+    review: String(formData.get('review')),
   }
 }
 

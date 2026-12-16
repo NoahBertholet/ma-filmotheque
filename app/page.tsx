@@ -33,7 +33,7 @@ export default async function HomePage() {
                   </Link>
                 </h2>
                 <FilmDate date={film.createdAt} />
-                <p className="mt-2 line-clamp-2">{film.summary}</p>
+                <p className="mt-2 line-clamp-2">{film.review}</p>
               </article>
             </li>
           ))}

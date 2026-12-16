@@ -1,7 +1,7 @@
 type FilmFormProps = {
   action: (formData: FormData) => Promise<void>
   submitLabel: string
-  film?: { title: string; summary: string }
+  film?: { title: string; review: string }
 }
 
 export default function FilmForm({ action, submitLabel, film }: FilmFormProps) {
@@ -27,7 +27,7 @@ export default function FilmForm({ action, submitLabel, film }: FilmFormProps) {
           id="description"
           name="description"
           rows={5}
-          defaultValue={film?.summary}
+          defaultValue={film?.review}
           required
           className="rounded border border-slate-300 px-3 py-2"
         />

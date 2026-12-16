@@ -5,15 +5,8 @@
     {
       "idx": 0,
       "version": "7",
-      "when": 1797430324532,
-      "tag": "0000_famous_legion",
-      "breakpoints": true
-    },
-    {
-      "idx": 1,
-      "version": "7",
-      "when": 1797430595361,
-      "tag": "0001_tough_master_mold",
+      "when": 1797436403600,
+      "tag": "0000_tidy_talkback",
       "breakpoints": true
     }
   ]

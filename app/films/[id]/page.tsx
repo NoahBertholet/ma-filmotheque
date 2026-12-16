@@ -23,7 +23,7 @@ export default async function FilmPage({ params }: FilmPageProps) {
     <article>
       <h1 className="text-2xl font-bold">{film.title}</h1>
       <FilmDate date={film.createdAt} />
-      <p className="mt-4 whitespace-pre-line">{film.summary}</p>
+      <p className="mt-4 whitespace-pre-line">{film.review}</p>
       <div className="mt-6 flex gap-3">
         <Link
           href={`/films/${film.id}/edit`}
