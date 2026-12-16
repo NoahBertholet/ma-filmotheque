@@ -3,7 +3,7 @@ import Link from 'next/link'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Application',
+  title: 'Filmotheque',
   description: 'Application Next.js + Drizzle',
 }
 
